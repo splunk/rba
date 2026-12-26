@@ -25,7 +25,7 @@ This was a comment on this excellent [Splunk Idea](https://ideas.splunk.com/idea
     As they mention in the comment -- the one "catch" is you'll need to change your throttle object from "risk_object" to "asset_identity_risk_object" -- but this is great for preventing duplicate notables on the same basic user / system combination.
 
 ## Extra Credit
-Adding the above logic will increase the accuracy of Risk based alerting, however pivoting via the built in drilldown will still be limited. The following changes will allow analysts to pivot directly to all Risk alerts detected by the assoicated RIR.
+Adding the above logic will increase the accuracy of Risk based alerting, however pivoting via the built in drilldown will still be limited. The following changes will allow analysts to pivot directly to all Risk alerts detected by the associated RIR.
 
 Create a macro called `get_risk_asset_ident(2)` with the following.
 
