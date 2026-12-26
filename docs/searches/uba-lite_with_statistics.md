@@ -9,7 +9,7 @@ By comparing entity activity against itself or entities in a peer group (IE busi
 
 In this case, we are utilizing the "category" field from the Asset & Identity Framework. We are specifically looking at the identity lookup(`identity_lookup_expanded`) and not the asset lookup(`asset_lookup_by_str/cidr`).
 
-In this example, I'm creating sample data with two queries, one with relative_time(-7d) and one now(). In actual practice,you want to run something like this weekly on the past week to fill out a lookup (`baseline_risk_events.csv`) which will measure event counts per risk object and category week after week, to use for average/stdev statistics. You could also *actually* run this query on a timerange of the previous week so that the `ran=relative_time(now(),"-7d")` is accurate.
+In this example, I'm creating sample data with two queries, one with relative_time(-7d) and one now(). In actual practice, you want to run something like this weekly on the past week to fill out a lookup (`baseline_risk_events.csv`) which will measure event counts per risk object and category week after week, to use for average/stdev statistics. You could also *actually* run this query on a timerange of the previous week so that the `ran=relative_time(now(),"-7d")` is accurate.
 
 ```shell linenums="1"
 index=risk

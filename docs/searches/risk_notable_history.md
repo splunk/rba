@@ -11,7 +11,7 @@ You could add this subsearch to your Risk Incident Rules and add this field to I
 | eval risk_object="tyounger"
 | join type=left max=0 risk_object
     [| search earliest=-31d latest=now `notable`
-    ``` ### This may or may not make sense in your enviornment, the idea was to tidy up the search names, adjust as needed
+    ``` ### This may or may not make sense in your environment, the idea was to tidy up the search names, adjust as needed
     ```
    | replace "* - Rule" WITH * IN search_name
    | replace "Audit - UC - *" WITH * IN search_name
@@ -54,7 +54,7 @@ You might want to check other fields in regular notables to see if this object a
 | eval risk_object="gravity"
 | join type=left max=0 risk_object
     [| search earliest=-5000d latest=now gravity `notable`
-    ``` ### This may or may not make sense in your enviornment, the idea was to tidy up the search names, adjust as needed
+    ``` ### This may or may not make sense in your environment, the idea was to tidy up the search names, adjust as needed
     ```
    | replace "* - Rule" WITH * IN search_name
    | replace "* - Combined" WITH * IN search_name

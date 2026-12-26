@@ -19,13 +19,13 @@ In Donald's example, this panel shows the list of sources for the risk object in
 
 ```shell linenums="1" title="Drilldown Panel SPL"
 | tstats summariesonly=false count from datamodel=Risk.All_Risk where All_Risk.risk_object="$risk_object_token$" by source
-``` Get a list of all risk rules that have generated a risk event for this risk object - assumes the dashbaord has an input which stores risk_object in "risk_object_token"
+``` Get a list of all risk rules that have generated a risk event for this risk object - assumes the dashboard has an input which stores risk_object in "risk_object_token"
 replace risk_object_token with your own token name - helpful to use risk_object_type in search if this is in a token as well ```
 | fields source
 ``` Use map to run a search for each risk rule to generate the drilldowns - map was used to be able to pass the risk rule name as an argument to the subsearch.
 This is required because we must run an individual "
 | eval drilldown=…" for each risk rule in case fields are used in the drilldown that do not exist in other risk events.
-String concatentation with a null field would make our entire string null.
+String concatenation with a null field would make our entire string null.
 If you wanted to remove map for better performance you could do this by only using fields that are present in every risk rule or building drilldowns with coalesce - coalesce(risk_object,\"\") - to ensure no null fields```
 | map search="index=risk risk_object=\"$risk_object_token$\" | eval drilldown=[| inputlookup rba_risk_rule_drilldowns.csv | eval search_name=split(search_name,\"|\") | search search_name=\"$$source$$\" | eval drilldown=\"\\\"\".search_name.\"||@||\\\".\".drilldown.\".\\\"||@||\".description.\"\\\"\"
 ``` In the map search, we first search for all risk events related to the risk rule. Every risk event will get a drilldown field that we will dedup later. We do not use the datamodel in case fields outside of the datamodel are used in the drilldown.
